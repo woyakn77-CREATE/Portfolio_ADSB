@@ -19,8 +19,14 @@
     }).join(' ');
   }
   var RWY_END = -8415;               // ft past the threshold: far end of the runway (the runway 12 threshold)
+  // Where each airplane touched down, in ft past the threshold. Accident: first tire marks in the NTSB
+  // preliminary report (left main gear, 3,750 ft). Normal landing: first ADS-B report at 0 ft.
+  // Before these points the airplane is still in the air, even though it is past the threshold.
+  var TD_ACC = 3750;
   var all = D.accident, ref = D.reference;
   var acc = all.filter(function (r) { return r[8] !== 'ntsb'; });
+  var tdRef = ref.filter(function (r) { return r[0] < 0 && r[6] <= 0; })[0];
+  var TD_REF = tdRef ? -tdRef[0] : 0;
   var rest = all.filter(function (r) { return r[8] === 'ntsb'; })[0];
   // The target window only applies in the air, so it stops at the threshold.
   var band = acc.filter(function (r) { return inRange(r) && r[0] >= 0 && r[2] != null; });
@@ -76,9 +82,10 @@
     return bd < 2500 ? best : null;
   }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function describe(r, who) {
+  function describe(r, who, td) {
     if (r[8] === 'ntsb') return who + ': came to rest about ' + fmt(-r[0]) + ' ft past the threshold (NTSB report). Speed and energy height zero. The dashed line is not measured. ';
     if (-r[0] > -RWY_END) return who + ': in the overrun at ' + r[5] + ' kt, energy height ' + fmt(r[1]) + ' ft. ';
+    if (r[0] < 0 && -r[0] < td && r[6] > 0) return who + ': still in the air, about ' + fmt(r[6]) + ' ft above the runway at ' + r[5] + ' kt, energy height ' + fmt(r[1]) + ' ft. ';
     if (r[0] >= 0) return who + ': energy height ' + fmt(r[1]) + ' ft (' + fmt(r[6]) + ' ft up, ' + r[5] + ' kt). Window top ' + fmt(r[4]) + ' ft. ';
     return who + ': on the runway at ' + r[5] + ' kt, energy height ' + fmt(r[1]) + ' ft. ';
   }
@@ -96,8 +103,8 @@
     var where = nm >= 0 ? nm.toFixed(2) + ' NM to go' : fmt(-ft) + ' ft past the threshold';
     // One block per line of text, with a blank line between the location, the accident and the normal landing.
     var parts = [where + '.'];
-    if (a) parts.push(describe(a, 'Accident').trim());
-    if (r && (!showRef || showRef.checked)) parts.push(describe(r, 'Normal landing').trim());
+    if (a) parts.push(describe(a, 'Accident', TD_ACC).trim());
+    if (r && (!showRef || showRef.checked)) parts.push(describe(r, 'Normal landing', TD_REF).trim());
     if (!a && !r) parts.push('No ADS-B point near here.');
     out.textContent = '';
     parts.forEach(function (s, i) {
