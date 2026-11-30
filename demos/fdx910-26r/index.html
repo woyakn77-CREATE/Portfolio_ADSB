@@ -1,0 +1,457 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>FDX910 Runway 26R Landing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column, three stacked views sharing one east-west scale, controls docked at the bottom. */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #15212c;
+  --ink-2: #566472;
+  --rule: #d5dce3;
+  --track: #b0127a;
+  --track-soft: rgba(176, 18, 122, 0.14);
+  --runway: #4a5560;
+  --runway-mark: #ffffff;
+  --tdz: #c98a00;
+  --tdz-soft: rgba(201, 138, 0, 0.20);
+  --past: #c23b2a;
+  --past-soft: rgba(194, 59, 42, 0.10);
+  --ref: #2f6fb0;
+  --chip: #e8edf2;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1318; --surface: #151d24; --ink: #e4e9ee; --ink-2: #98a6b3; --rule: #2a3540;
+    --track: #f06bc0; --track-soft: rgba(240, 107, 192, 0.18); --runway: #6d7985; --runway-mark: #e9eef2;
+    --tdz: #f0b43c; --tdz-soft: rgba(240, 180, 60, 0.20); --past: #f07a68; --past-soft: rgba(240, 122, 104, 0.12);
+    --ref: #79aee6; --chip: #1f2a33; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1318; --surface: #151d24; --ink: #e4e9ee; --ink-2: #98a6b3; --rule: #2a3540;
+  --track: #f06bc0; --track-soft: rgba(240, 107, 192, 0.18); --runway: #6d7985; --runway-mark: #e9eef2;
+  --tdz: #f0b43c; --tdz-soft: rgba(240, 180, 60, 0.20); --past: #f07a68; --past-soft: rgba(240, 122, 104, 0.12);
+  --ref: #79aee6; --chip: #1f2a33; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 0;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+h1 { font-size: 26px; line-height: 1.15; margin: 4px 0 6px; font-weight: 600; text-wrap: balance; }
+.sub { margin: 0; color: var(--ink-2); font-size: 14px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0; }
+.fact { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.fact dt { font-size: 12px; color: var(--ink-2); }
+.fact dd { margin: 2px 0 0; font-family: var(--font-data); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fact dd small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--ink-2); }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; align-self: flex-start; background: var(--surface); }
+.seg button { font: inherit; font-size: 14px; padding: 8px 14px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.panel-note { font-size: 12px; color: var(--ink-2); }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-data); font-size: 10px; fill: var(--ink-2); }
+.chart text.lab { font-family: var(--font-body); font-size: 11px; font-weight: 500; fill: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
+.dock {
+  position: sticky; bottom: 0; z-index: 5; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px 10px 0 0;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
+}
+.phase { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pill { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--ink); }
+.pill[data-k="tdz"] { background: var(--tdz-soft); }
+.pill[data-k="past"], .pill[data-k="stop"] { background: var(--past-soft); color: var(--past); }
+.clock { font-family: var(--font-data); font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.read { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0; }
+@media (max-width: 520px) { .read { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.read div { min-width: 0; }
+.read dt { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; }
+.read dd { margin: 0; font-family: var(--font-data); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.read dd small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
+.ctl { display: flex; align-items: center; gap: 10px; }
+.ctl input[type="range"] { flex: 1; min-width: 0; accent-color: var(--track); height: 28px; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); border-radius: 8px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.ctl select { font: inherit; font-size: 14px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 4px; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ref); outline-offset: 2px; }
+.moments { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.moments button {
+  width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 9px 12px; cursor: pointer; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 2px 10px;
+}
+.moments .t { font-family: var(--font-data); font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.moments .n { font-weight: 600; font-size: 14px; }
+.moments .d { grid-column: 2; font-size: 13px; color: var(--ink-2); }
+.notes { font-size: 13px; color: var(--ink-2); margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.notes li { max-width: 68ch; }
+section > h2 { margin-bottom: 8px; }
+.foot { height: 24px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">FDX910 &middot; MD-11F N605FE &middot; Miami (KMIA)</div>
+    <h1>FDX910 landing on runway 26R</h1>
+    <p class="sub">Evening of 25 Nov 2026, about 8:26 PM Miami time (01:26Z on 26 Nov), light rain with wind from the south at 6 gusting 18 kt. From 5 NM out to where it stopped.</p>
+  </header>
+
+  <dl class="facts">
+    <div class="fact"><dt>Over the threshold</dt><dd>about 70 ft, 164 kt<small>groundspeed from ADS-B</small></dd></div>
+    <div class="fact"><dt>Likely touchdown</dt><dd>2,700 to 4,750 ft in<small>31% to 55% of the 8,600 ft runway</small></dd></div>
+    <div class="fact"><dt>Leaving the runway end</dt><dd>about 70 kt<small>01:26:44Z</small></dd></div>
+    <div class="fact"><dt>Stopped</dt><dd>about 1,050 ft past the end<small>158 ft south of the centerline</small></dd></div>
+  </dl>
+
+  <div class="seg" role="group" aria-label="Zoom">
+    <button type="button" id="z-full" aria-pressed="true">Full 5 NM</button>
+    <button type="button" id="z-rwy" aria-pressed="false">Runway close-up</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>From above</h2><span class="panel-note" id="plan-note">North is up. Side-to-side distance is stretched.</span></div>
+    <div class="chart" id="c-plan"></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--track)"></span>Track</li>
+      <li><span class="sw" style="background:var(--runway)"></span>Runway 26R</li>
+      <li><span class="sw" style="background:var(--tdz)"></span>Likely touchdown</li>
+      <li><span class="sw" style="background:var(--past)"></span>Stop point</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Height above the runway threshold</h2><span class="panel-note">feet, corrected to the local altimeter 29.79</span></div>
+    <div class="chart" id="c-alt"></div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--track)"></span>FDX910</li>
+      <li><span class="sw" style="background:var(--ref)"></span>3&deg; reference path</li>
+      <li><span class="sw" style="background:var(--tdz)"></span>Likely touchdown</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Groundspeed</h2><span class="panel-note">knots, from ADS-B</span></div>
+    <div class="chart" id="c-gs"></div>
+  </div>
+
+  <div class="dock" aria-label="Playback">
+    <div class="phase"><span class="pill" id="r-phase" data-k="app">Approach</span><span class="clock" id="r-clock"></span></div>
+    <dl class="read">
+      <div><dt>Height</dt><dd id="r-h"></dd></div>
+      <div><dt>Groundspeed</dt><dd id="r-gs"></dd></div>
+      <div><dt>Position</dt><dd id="r-pos"></dd></div>
+      <div><dt>Centerline</dt><dd id="r-cl"></dd></div>
+    </dl>
+    <div class="ctl">
+      <button type="button" class="btn" id="play">Play</button>
+      <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time along the landing">
+      <select id="rate" aria-label="Playback speed">
+        <option value="1">1x</option>
+        <option value="4" selected>4x</option>
+        <option value="10">10x</option>
+      </select>
+    </div>
+  </div>
+
+  <section>
+    <h2>Key moments</h2>
+    <ul class="moments" id="moments"></ul>
+  </section>
+
+  <section>
+    <h2>About the data</h2>
+    <ul class="notes">
+      <li>Track points come from the Flightradar24 file you sent, one report every 2 to 10 seconds. Between reports the page fills in a straight line in time.</li>
+      <li>ADS-B altitude is pressure altitude in 25 ft steps. It is corrected here with the Miami altimeter of 29.79 (minus about 122 ft) and the 23&deg;C temperature, so heights near the ground are good to about 30 ft.</li>
+      <li>The on-ground flag lagged. Height reads at runway level from about 2,700 ft in, and the slowdown after 4,750 ft only fits wheels on the runway, so the touchdown spot is an estimate, not a reported point.</li>
+      <li>The last report, 9 kt at 25.80233, -80.30471, matches the Flightradar24 screenshot showing the aircraft at 0 kt just west of the runway end.</li>
+      <li>The runway is drawn straight across the page. In real life runway 26R points 267&deg; true, a few degrees south of due west.</li>
+    </ul>
+  </section>
+  <div class="foot"></div>
+</div>
+
+<script>
+const D = {"rwy":{"len":8600},"tdz":[2677,4751],"pts":[{"t":1795656216,"u":-35184,"v":26,"palt":2050.0,"h":1972.9,"gs":147.0,"trk":267.0,"gnd":false},{"t":1795656223,"u":-33634,"v":31,"palt":1950.0,"h":1870.1,"gs":146.0,"trk":268.0,"gnd":false},{"t":1795656231,"u":-31605,"v":-19,"palt":1850.0,"h":1767.4,"gs":142.0,"trk":268.0,"gnd":false},{"t":1795656239,"u":-29721,"v":-49,"palt":1750.0,"h":1664.6,"gs":134.0,"trk":267.0,"gnd":false},{"t":1795656246,"u":-28265,"v":-65,"palt":1700.0,"h":1613.2,"gs":132.0,"trk":267.0,"gnd":false},{"t":1795656254,"u":-26457,"v":-65,"palt":1625.0,"h":1536.1,"gs":132.0,"trk":266.0,"gnd":false},{"t":1795656262,"u":-24612,"v":-34,"palt":1475.0,"h":1381.9,"gs":127.0,"trk":266.0,"gnd":false},{"t":1795656271,"u":-22768,"v":-17,"palt":1450.0,"h":1356.3,"gs":132.0,"trk":267.0,"gnd":false},{"t":1795656277,"u":-21387,"v":-29,"palt":1375.0,"h":1279.2,"gs":134.0,"trk":268.0,"gnd":false},{"t":1795656285,"u":-19580,"v":-44,"palt":1250.0,"h":1150.7,"gs":133.0,"trk":267.0,"gnd":false},{"t":1795656293,"u":-17722,"v":-44,"palt":1150.0,"h":1047.9,"gs":131.0,"trk":267.0,"gnd":false},{"t":1795656301,"u":-15965,"v":-57,"palt":1075.0,"h":970.8,"gs":132.0,"trk":266.0,"gnd":false},{"t":1795656309,"u":-14067,"v":-32,"palt":950.0,"h":842.4,"gs":132.0,"trk":266.0,"gnd":false},{"t":1795656318,"u":-12290,"v":4,"palt":875.0,"h":765.3,"gs":135.0,"trk":266.0,"gnd":false},{"t":1795656326,"u":-10335,"v":-9,"palt":775.0,"h":662.5,"gs":142.0,"trk":267.0,"gnd":false},{"t":1795656334,"u":-8358,"v":7,"palt":650.0,"h":534.0,"gs":146.0,"trk":266.0,"gnd":false},{"t":1795656342,"u":-6205,"v":5,"palt":525.0,"h":405.6,"gs":149.0,"trk":267.0,"gnd":false},{"t":1795656351,"u":-4138,"v":14,"palt":400.0,"h":277.1,"gs":156.0,"trk":267.0,"gnd":false},{"t":1795656355,"u":-3083,"v":32,"palt":325.0,"h":200.0,"gs":159.0,"trk":266.0,"gnd":false},{"t":1795656357,"u":-2435,"v":37,"palt":325.0,"h":200.0,"gs":159.0,"trk":267.0,"gnd":false},{"t":1795656359,"u":-1888,"v":28,"palt":275.0,"h":148.6,"gs":160.0,"trk":267.0,"gnd":false},{"t":1795656361,"u":-1326,"v":19,"palt":275.0,"h":148.6,"gs":162.0,"trk":267.0,"gnd":false},{"t":1795656363,"u":-755,"v":26,"palt":225.0,"h":97.2,"gs":163.0,"trk":267.0,"gnd":false},{"t":1795656366,"u":73,"v":23,"palt":200.0,"h":71.5,"gs":164.0,"trk":267.0,"gnd":false},{"t":1795656371,"u":1336,"v":14,"palt":150.0,"h":20.2,"gs":162.0,"trk":268.0,"gnd":false},{"t":1795656373,"u":1988,"v":1,"palt":150.0,"h":20.2,"gs":160.0,"trk":268.0,"gnd":false},{"t":1795656376,"u":2677,"v":2,"palt":125.0,"h":-5.5,"gs":158.0,"trk":267.0,"gnd":false},{"t":1795656385,"u":4751,"v":8,"palt":125.0,"h":-5.5,"gs":148.0,"trk":267.0,"gnd":false},{"t":1795656392,"u":6594,"v":7,"palt":75.0,"h":-56.9,"gs":126.0,"trk":266.0,"gnd":false},{"t":1795656402,"u":8381,"v":37,"palt":0.0,"h":0.0,"gs":80.0,"trk":264.0,"gnd":true},{"t":1795656408,"u":9078,"v":61,"palt":0.0,"h":0.0,"gs":48.0,"trk":264.0,"gnd":true},{"t":1795656411,"u":9262,"v":72,"palt":0.0,"h":0.0,"gs":41.0,"trk":261.0,"gnd":true},{"t":1795656413,"u":9360,"v":80,"palt":0.0,"h":0.0,"gs":36.0,"trk":258.0,"gnd":true},{"t":1795656417,"u":9464,"v":92,"palt":0.0,"h":0.0,"gs":30.0,"trk":255.0,"gnd":true},{"t":1795656421,"u":9645,"v":158,"palt":0.0,"h":0.0,"gs":9.0,"trk":236.0,"gnd":true}]};
+
+const RWY = D.rwy.len;           // 8600 ft
+const TDZ = [D.tdz[0], D.tdz[1]];
+const NM = 6076.12;
+const P = D.pts.map(p => Object.assign({}, p, { e: -p.u, hc: p.gnd ? 0 : Math.max(0, p.h) }));
+const N = P.length;
+
+function lerp(a, b, f) { return a + (b - a) * f; }
+function seg(t) {
+  if (t <= P[0].t) return [0, 0];
+  for (let i = 0; i < N - 1; i++) if (t <= P[i + 1].t) return [i, (t - P[i].t) / (P[i + 1].t - P[i].t)];
+  return [N - 2, 1];
+}
+function at(t) {
+  const [i, f] = seg(t);
+  const a = P[i], b = P[i + 1];
+  const prev = f >= 1 ? b : a;
+  return { t, i, u: lerp(a.u, b.u, f), v: lerp(a.v, b.v, f), gs: lerp(a.gs, b.gs, f), h: lerp(a.hc, b.hc, f), rep: prev };
+}
+function timeWhere(key, val) {
+  for (let i = 0; i < N - 1; i++) {
+    const a = P[i][key], b = P[i + 1][key];
+    if ((a - val) * (b - val) <= 0 && a !== b) return P[i].t + (val - a) / (b - a) * (P[i + 1].t - P[i].t);
+  }
+  return null;
+}
+
+const T0 = timeWhere('u', -5 * NM);
+const T1 = P[N - 1].t;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+function utc(t) { const d = new Date(t * 1000); return d.toISOString().slice(11, 19) + 'Z'; }
+function local(t) {
+  const d = new Date((t - 5 * 3600) * 1000);
+  let h = d.getUTCHours(), m = d.getUTCMinutes(), s = d.getUTCSeconds();
+  const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ' ' + ap;
+}
+
+const VIEWS = {
+  full: { e0: -10300, e1: 5 * NM + 300, hMax: 1800, hTicks: [0, 500, 1000, 1500], vDom: [-220, 220] },
+  rwy:  { e0: -10300, e1: NM + 200, hMax: 500, hTicks: [0, 100, 200, 300, 400], vDom: [-220, 220] }
+};
+let view = 'full';
+let cur = T0;
+// The time slider covers only the stretch of the landing that the current view shows,
+// from where the airplane enters the right edge of the diagram to where it stopped.
+function tStart() { return view === 'full' ? T0 : (timeWhere('u', -VIEWS[view].e1) || T0); }
+
+const M = { l: 8, r: 48, t: 30, b: 22 };
+function geom(el, h) {
+  const W = Math.max(260, el.clientWidth || 320);
+  const V = VIEWS[view];
+  const pw = W - M.l - M.r;
+  // x: east to the right
+  const x = e => M.l + (e - V.e0) / (V.e1 - V.e0) * pw;
+  return { W, H: h, V, pw, x, ph: h - M.t - M.b };
+}
+function xTicks(g) {
+  const out = [];
+  if (view === 'full') { for (let n = 1; n <= 5; n++) out.push([n * NM, n + ' NM']); }
+  else {
+    out.push([NM, '1 NM'], [NM / 2, '0.5 NM']);
+    for (const f of [2000, 4000, 6000, 8000]) out.push([-f, fmt(f)]);
+  }
+  return out.map(([e, s]) => `<line x1="${g.x(e)}" x2="${g.x(e)}" y1="${g.H - M.b}" y2="${g.H - M.b + 4}" stroke="var(--ink-2)"/>` +
+    `<text x="${g.x(e)}" y="${g.H - 6}" text-anchor="middle">${s}</text>`).join('');
+}
+function rwyLines(g, y0, y1) {
+  const xt = g.x(0), xe = g.x(-RWY);
+  return `<line x1="${xt}" x2="${xt}" y1="${y0}" y2="${y1}" stroke="var(--ink-2)" stroke-dasharray="2 3"/>` +
+    `<line x1="${xe}" x2="${xe}" y1="${y0}" y2="${y1}" stroke="var(--ink-2)" stroke-dasharray="2 3"/>` +
+    `<text class="lab" x="${xt + 4}" y="11">Threshold</text>` +
+    `<text class="lab" x="${xe + 4}" y="24">Runway end</text>`;
+}
+function clip(id, g) {
+  return `<clipPath id="${id}"><rect x="${M.l}" y="0" width="${g.pw}" height="${g.H}"/></clipPath>`;
+}
+
+const elPlan = document.getElementById('c-plan');
+const elAlt = document.getElementById('c-alt');
+const elGs = document.getElementById('c-gs');
+let G = {};
+
+function drawPlan() {
+  const g = geom(elPlan, 170); G.plan = g;
+  const [v0, v1] = g.V.vDom;
+  const y = v => M.t + (v - v0) / (v1 - v0) * g.ph;   // v>0 = south = down
+  g.y = y;
+  const xt = g.x(0), xe = g.x(-RWY);
+  let s = `<svg viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}" role="img" aria-label="Track seen from above">` + clip('cp', g);
+  s += `<rect x="${M.l}" y="${M.t}" width="${g.pw}" height="${g.ph}" fill="none" stroke="var(--rule)"/>`;
+  // lateral grid
+  for (const [v, t] of [[-200, '200 N'], [-100, '100 N'], [0, 'CL'], [100, '100 S'], [200, '200 S']]) {
+    s += `<line x1="${M.l}" x2="${M.l + g.pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" ${v ? 'stroke-dasharray="1 4"' : ''}/>`;
+    s += `<text x="${M.l + g.pw + 4}" y="${y(v) + 3}">${t}</text>`;
+  }
+  s += `<g clip-path="url(#cp)">`;
+  // extended centerline past the end and toward approach
+  s += `<line x1="${g.x(-RWY - 1600)}" x2="${xe}" y1="${y(0)}" y2="${y(0)}" stroke="var(--runway)" stroke-dasharray="5 4"/>`;
+  // runway 150 ft wide
+  s += `<rect x="${xe}" y="${y(-75)}" width="${xt - xe}" height="${Math.max(3, y(75) - y(-75))}" fill="var(--runway)" rx="1"/>`;
+  s += `<rect x="${g.x(-TDZ[1])}" y="${y(-75)}" width="${g.x(-TDZ[0]) - g.x(-TDZ[1])}" height="${Math.max(3, y(75) - y(-75))}" fill="var(--tdz)" opacity="0.75"/>`;
+  // 1,000 ft marks along the runway
+  for (let f = 1000; f < RWY; f += 1000) s += `<line x1="${g.x(-f)}" x2="${g.x(-f)}" y1="${y(-75)}" y2="${y(-40)}" stroke="var(--runway-mark)" stroke-width="1"/>`;
+  // track
+  s += `<polyline fill="none" stroke="var(--track)" stroke-width="2" stroke-linejoin="round" points="${P.map(p => g.x(p.e) + ',' + y(p.v)).join(' ')}"/>`;
+  s += P.map(p => `<circle cx="${g.x(p.e)}" cy="${y(p.v)}" r="1.8" fill="var(--track)"/>`).join('');
+  const L = P[N - 1];
+  s += `<circle cx="${g.x(L.e)}" cy="${y(L.v)}" r="5" fill="none" stroke="var(--past)" stroke-width="2"/>`;
+  s += `</g>`;
+  s += xTicks(g) + rwyLines(g, M.t, g.H - M.b);
+  s += `<g id="cur-plan"></g></svg>`;
+  elPlan.innerHTML = s;
+  const exag = Math.round((g.ph / (v1 - v0)) / (g.pw / (g.V.e1 - g.V.e0)));
+  document.getElementById('plan-note').textContent = 'North is up. Side-to-side distance is stretched about ' + exag + ' times.';
+}
+
+function drawAlt() {
+  const g = geom(elAlt, 210); G.alt = g;
+  const y = h => M.t + (1 - h / g.V.hMax) * g.ph; g.y = y;
+  let s = `<svg viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}" role="img" aria-label="Height above the threshold by distance">` + clip('ca', g);
+  for (const h of g.V.hTicks) {
+    s += `<line x1="${M.l}" x2="${M.l + g.pw}" y1="${y(h)}" y2="${y(h)}" stroke="var(--rule)"/>`;
+    s += `<text x="${M.l + g.pw + 4}" y="${y(h) + 3}">${fmt(h)}</text>`;
+  }
+  s += `<g clip-path="url(#ca)">`;
+  s += `<rect x="${g.x(-TDZ[1])}" y="${M.t}" width="${g.x(-TDZ[0]) - g.x(-TDZ[1])}" height="${g.ph}" fill="var(--tdz-soft)"/>`;
+  // runway on the ground line
+  s += `<rect x="${g.x(-RWY)}" y="${y(0) - 2}" width="${g.x(0) - g.x(-RWY)}" height="4" fill="var(--runway)"/>`;
+  // 3 degree reference, 50 ft over the threshold
+  const tan3 = Math.tan(3 * Math.PI / 180), eTD = -50 / tan3;
+  s += `<line x1="${g.x(g.V.e1)}" y1="${y(50 + g.V.e1 * tan3)}" x2="${g.x(eTD)}" y2="${y(0)}" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s += `<polyline fill="none" stroke="var(--track)" stroke-width="2" stroke-linejoin="round" points="${P.map(p => g.x(p.e) + ',' + y(p.hc)).join(' ')}"/>`;
+  s += P.map(p => `<circle cx="${g.x(p.e)}" cy="${y(p.hc)}" r="2" fill="var(--track)"/>`).join('');
+  s += `</g>`;
+  s += xTicks(g) + rwyLines(g, M.t, g.H - M.b);
+  s += `<g id="cur-alt"></g></svg>`;
+  elAlt.innerHTML = s;
+}
+
+function drawGs() {
+  const g = geom(elGs, 170); G.gs = g;
+  const y = k => M.t + (1 - k / 180) * g.ph; g.y = y;
+  let s = `<svg viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}" role="img" aria-label="Groundspeed by distance">` + clip('cg', g);
+  for (const k of [0, 50, 100, 150]) {
+    s += `<line x1="${M.l}" x2="${M.l + g.pw}" y1="${y(k)}" y2="${y(k)}" stroke="var(--rule)"/>`;
+    s += `<text x="${M.l + g.pw + 4}" y="${y(k) + 3}">${k}</text>`;
+  }
+  s += `<g clip-path="url(#cg)">`;
+  s += `<rect x="${g.x(-TDZ[1])}" y="${M.t}" width="${g.x(-TDZ[0]) - g.x(-TDZ[1])}" height="${g.ph}" fill="var(--tdz-soft)"/>`;
+  s += `<polyline fill="none" stroke="var(--track)" stroke-width="2" stroke-linejoin="round" points="${P.map(p => g.x(p.e) + ',' + y(p.gs)).join(' ')}"/>`;
+  s += P.map(p => `<circle cx="${g.x(p.e)}" cy="${y(p.gs)}" r="2" fill="var(--track)"/>`).join('');
+  s += `</g>`;
+  s += xTicks(g) + rwyLines(g, M.t, g.H - M.b);
+  s += `<g id="cur-gs"></g></svg>`;
+  elGs.innerHTML = s;
+}
+
+function cursorMarks(g, xv, yv, id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const inView = xv >= M.l - 1 && xv <= M.l + g.pw + 1;
+  el.innerHTML = inView ? `<line x1="${xv}" x2="${xv}" y1="${M.t}" y2="${g.H - M.b}" stroke="var(--ink)" stroke-width="1" opacity="0.45"/>` +
+    `<circle cx="${xv}" cy="${yv}" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>` +
+    `<circle cx="${xv}" cy="${yv}" r="2.5" fill="var(--track)"/>` : '';
+}
+
+function phaseOf(s) {
+  if (s.t >= T1 - 0.01) return ['stop', 'Stopped'];
+  if (s.u < 0) return ['app', 'Approach'];
+  if (s.u < TDZ[0]) return ['air', 'Over the runway, still airborne'];
+  if (s.u <= TDZ[1]) return ['tdz', 'Likely touchdown zone'];
+  if (s.u < RWY - 5) return ['roll', 'Rolling out on the runway'];
+  if (s.u <= RWY + 5) return ['past', 'At the runway end'];
+  return ['past', 'Past the runway end'];
+}
+
+function update() {
+  const s = at(cur);
+  const xs = s.u;
+  cursorMarks(G.plan, G.plan.x(-xs), G.plan.y(s.v), 'cur-plan');
+  cursorMarks(G.alt, G.alt.x(-xs), G.alt.y(s.h), 'cur-alt');
+  cursorMarks(G.gs, G.gs.x(-xs), G.gs.y(s.gs), 'cur-gs');
+  const [k, label] = phaseOf(s);
+  const ph = document.getElementById('r-phase'); ph.textContent = label; ph.dataset.k = k;
+  document.getElementById('r-clock').textContent = utc(cur) + '  (' + local(cur) + ' local)';
+  const rep = s.rep;
+  const repTxt = rep.gnd ? 'reported: on ground' : 'reported ' + fmt(rep.palt) + ' ft pressure alt';
+  const hTxt = (s.u >= TDZ[0] || s.h < 5) ? 'Runway level' : fmt(Math.round(s.h / 5) * 5) + ' ft';
+  document.getElementById('r-h').innerHTML = hTxt + '<small>' + repTxt + '</small>';
+  document.getElementById('r-gs').innerHTML = fmt(s.gs) + ' kt<small>' + (cur >= T1 - 0.01 ? 'last report; FR24 then shows 0' : 'over the ground') + '</small>';
+  let pos, posSm;
+  if (s.u < 0) { pos = (-s.u / NM).toFixed(2) + ' NM'; posSm = fmt(-s.u) + ' ft to the threshold'; }
+  else if (s.u <= RWY) { pos = fmt(s.u) + ' ft'; posSm = Math.round(s.u / RWY * 100) + '% of runway, ' + fmt(RWY - s.u) + ' ft left'; }
+  else if (s.u <= RWY + 5) { pos = '8,600 ft'; posSm = 'at the runway end'; }
+  else { pos = '+' + fmt(s.u - RWY) + ' ft'; posSm = 'past the runway end'; }
+  document.getElementById('r-pos').innerHTML = pos + '<small>' + posSm + '</small>';
+  const off = Math.round(s.v);
+  document.getElementById('r-cl').innerHTML = (Math.abs(off) < 3 ? 'On' : fmt(Math.abs(off)) + ' ft') +
+    '<small>' + (Math.abs(off) < 3 ? 'the centerline' : (off > 0 ? 'south (left)' : 'north (right)') + ' of centerline') + '</small>';
+  const sc = document.getElementById('scrub');
+  const ta = tStart();
+  if (document.activeElement !== sc || !playing) sc.value = Math.round(Math.max(0, cur - ta) / (T1 - ta) * 1000);
+  sc.setAttribute('aria-valuetext', utc(cur) + ', ' + hTxt + ', ' + fmt(s.gs) + ' knots');
+}
+
+function drawAll() { drawPlan(); drawAlt(); drawGs(); update(); }
+
+// Moments
+const tThr = timeWhere('u', 0), tEnd = timeWhere('u', RWY);
+const MOM = [
+  [T0, '5 NM out', () => { const s = at(T0); return fmt(Math.round(s.h / 5) * 5) + ' ft, ' + fmt(s.gs) + ' kt'; }],
+  [timeWhere('hc', 1000), '1,000 ft above the runway', () => fmt(at(timeWhere('hc', 1000)).gs) + ' kt, ' + (-at(timeWhere('hc', 1000)).u / NM).toFixed(1) + ' NM out'],
+  [timeWhere('hc', 500), '500 ft above the runway', () => fmt(at(timeWhere('hc', 500)).gs) + ' kt, ' + (-at(timeWhere('hc', 500)).u / NM).toFixed(1) + ' NM out'],
+  [tThr, 'Over the threshold', () => 'about 70 ft, 164 kt'],
+  [timeWhere('u', TDZ[0]), 'Likely touchdown zone starts', () => fmt(TDZ[0]) + ' ft in, height reads runway level'],
+  [timeWhere('u', TDZ[1]), 'On the runway by here', () => fmt(TDZ[1]) + ' ft in, slowing at 3 to 4 kt per second'],
+  [P.find(p => p.gnd).t, 'First on-ground report', () => fmt(P.find(p => p.gnd).u) + ' ft in (98%), 80 kt'],
+  [tEnd, 'Crosses the runway end', () => 'about 70 kt'],
+  [T1, 'Stopped', () => 'about 1,050 ft past the end, 158 ft south of the centerline']
+];
+document.getElementById('moments').innerHTML = MOM.map((m, i) =>
+  `<li><button type="button" data-i="${i}"><span class="t">${utc(m[0]).slice(0, 8)}</span><span class="n">${m[1]}</span><span class="d">${m[2]()}</span></button></li>`).join('');
+document.getElementById('moments').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  stop(); cur = MOM[+b.dataset.i][0];
+  if (view === 'full' && at(cur).u > -NM && +b.dataset.i >= 3) setView('rwy');
+  else if (view !== 'full' && cur < tStart()) setView('full');
+  else update();
+  document.querySelector('.dock').scrollIntoView({ block: 'nearest' });
+});
+
+// Controls
+let playing = false, last = 0, raf = 0;
+const btn = document.getElementById('play');
+function stop() { playing = false; btn.textContent = 'Play'; cancelAnimationFrame(raf); }
+function tick(ts) {
+  if (!playing) return;
+  const dt = last ? (ts - last) / 1000 : 0; last = ts;
+  cur = Math.min(T1, cur + dt * +document.getElementById('rate').value);
+  update();
+  if (cur >= T1) { stop(); return; }
+  raf = requestAnimationFrame(tick);
+}
+btn.addEventListener('click', () => {
+  if (playing) { stop(); return; }
+  if (cur >= T1 - 0.01) cur = tStart();
+  playing = true; last = 0; btn.textContent = 'Pause'; raf = requestAnimationFrame(tick);
+});
+document.getElementById('scrub').addEventListener('input', e => { stop(); const ta = tStart(); cur = ta + (+e.target.value / 1000) * (T1 - ta); update(); });
+function setView(v) {
+  view = v;
+  if (cur < tStart()) cur = tStart();
+  document.getElementById('z-full').setAttribute('aria-pressed', v === 'full');
+  document.getElementById('z-rwy').setAttribute('aria-pressed', v === 'rwy');
+  drawAll();
+}
+document.getElementById('z-full').addEventListener('click', () => setView('full'));
+document.getElementById('z-rwy').addEventListener('click', () => setView('rwy'));
+
+let rt = 0;
+if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawAll, 60); }).observe(elPlan);
+else window.addEventListener('resize', drawAll);
+drawAll();
+</script>
+
+</body></html>

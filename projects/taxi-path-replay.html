@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Taxi Path Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Replay an aircraft taxi on the FAA airport diagram with ATC steps and readback checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<div class="wrap">
+<header class="site-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ADS-B portfolio</a><span>/</span><span>Taxi Path Replay</span></nav>
+  <h1>Taxi Path Replay</h1>
+  <div class="strip"><span>KMKE</span><span>SWA4628</span><span>Runway 1L</span><span>24 Nov 2026</span></div>
+  <p class="oneline">A browser tool that replays an aircraft taxi on the airport diagram, step by ATC step, and checks each readback.</p>
+</header>
+
+<section>
+  <h2>The question</h2>
+  <p>Did the aircraft taxi the route ATC gave it, and did each pilot readback match the instruction? Answering that normally means lining up three separate things by hand: the FAA airport diagram, the tower and ground audio, and the ADS-B track.</p>
+</section>
+<section>
+  <h2>What I built</h2>
+  <p>A single-page browser tool that puts all three on one screen.</p>
+  <ul>
+    <li>Loads an FAA airport diagram (PDF page 1 or an image) and aligns it to the ground.</li>
+    <li>Turns an ATC transcript into numbered steps: cleared to land, turn left at E2, hold short, and so on.</li>
+    <li>Checks every readback against its instruction and flags mismatches.</li>
+    <li>Draws the ADS-B track (CSV or KML) over the diagram with a replay scrubber.</li>
+    <li>Takes up to six aircraft at once and reports how close they came on the ground.</li>
+  </ul>
+  <p class="note">All files stay in the browser. Nothing is uploaded.</p>
+</section>
+<section>
+  <h2>Test case: SWA4628 at KMKE, 24 Nov 2026</h2>
+  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Arrival</td><td>Visual approach, runway 1L, wind 340 at 4 kt</td></tr><tr><td>Exit and route</td><td>Left at E2, then E, K, B toward gate C19, as ATC gave it</td></tr><tr><td>Track fit</td><td>The real ADS-B track follows the cleared route; the feed ends at 9:11:10 AM local, just short of C19</td></tr><tr><td>Transcript</td><td>Approach, tower and ground calls from the same arrival</td></tr><tr><td>Diagram</td><td>KMKE diagram, edition that ended 21 Mar 2024 (replay only)</td></tr></tbody></table></div>
+  <p class="flag">Sample data labeling: SWA4628 is a real track and transcript. The second aircraft, SKW3401, and the AAL1154 at MIA example are made up for testing the multi-aircraft and second-airport features. The tool labels them as test data.</p>
+</section>
+<section>
+  <h2>Try it</h2>
+  <div class="demo" data-demo="../demos/taxi-path-replay/index.html" data-title="Taxi Path Replay">
+  <div class="demo-start">
+    <p>Opens with the SWA4628 at MKE sample loaded. Press play or drag the scrubber. Needs an internet connection for the map and PDF libraries.</p>
+    <div class="actions"><button class="btn" type="button">Load the demo here</button><a class="btn ghost" href="../demos/taxi-path-replay/index.html">Open full screen</a></div>
+  </div>
+</div>
+</section>
+<section>
+  <h2>Downloads and code</h2>
+  <div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="../demos/taxi-path-replay/samples/swa4628-track.csv">swa4628-track.csv</a></td><td>Real ADS-B track, SWA4628, 24 Nov 2026</td></tr><tr><td><a href="../demos/taxi-path-replay/samples/swa4628-transcript.txt">swa4628-transcript.txt</a></td><td>Approach, tower and ground transcript</td></tr><tr><td><a href="https://github.com/woyakn77-CREATE/taxi-path-replay">taxi-path-replay repository</a></td><td>Source code and all samples</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>The bundled diagram is an expired edition. Use the current FAA diagram for anything beyond replay and review.</li>
+    <li>ADS-B ground coverage drops out near gates and between buildings, so the last few hundred feet of a taxi are often missing.</li>
+    <li>Transcript parsing expects plain-language ATC phrasing; unusual phrasing may need a manual step.</li>
+  </ul>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="tools"><span>JavaScript</span><span>Leaflet</span><span>PDF.js</span><span>ADS-B parsing</span><span>Text parsing</span><span>Claude</span></div>
+</section>
+
+<footer class="site-foot">
+  <p>Not for navigation or operational use. These are independent analyses of public ADS-B and published data, not official findings. Where an official investigation exists, its report governs.</p>
+  <p>Built with Claude as a development partner. Main portfolio: <a href="https://woyakn77-create.github.io/Portfolio/">woyakn77-create.github.io/Portfolio</a>. Code: <a href="https://github.com/woyakn77-CREATE">github.com/woyakn77-CREATE</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+
+</body></html>

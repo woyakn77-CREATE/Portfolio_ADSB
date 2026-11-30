@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Procedure Audits</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ADS-B tracks checked against published departure and arrival procedures at KSEA, KORD and KENW.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<div class="wrap">
+<header class="site-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ADS-B portfolio</a><span>/</span><span>Procedure audits</span></nav>
+  <h1>Procedure Audits in Google Earth</h1>
+  <div class="strip"><span>KSEA</span><span>KORD</span><span>KENW</span><span>Aug to Oct 2026</span></div>
+  <p class="oneline">Annotated Google Earth flight tours that test ADS-B tracks against the published procedures, with a written rule for what counts as a match.</p>
+</header>
+
+<section>
+  <h2>The question</h2>
+  <p>Did the airplane fly the published departure or arrival procedure? A track that passes near a fix is not proof. These audits turn ADS-B tracks into annotated Google Earth Pro tours and test them against the charts with a stated rule.</p>
+</section>
+<section>
+  <h2>The rule</h2>
+  <p class="flag">A procedure is called confirmed only when its fixes match the track in order, each within 3 NM, at altitudes consistent with the chart. A single close pass does not count.</p>
+</section>
+<section>
+  <h2>UAL2101, KSEA to KORD, 23 Aug 2026</h2>
+  <p>Boeing 737 MAX 9, 897 ADS-B points, checked against the filed flight plan and the charts.</p>
+  <div class="table-wrap"><table><thead><tr><th>Procedure</th><th>Fix</th><th>Closest pass</th><th>Chart check</th></tr></thead><tbody><tr><td>MOUNTAIN TWO departure, 16L</td><td>PEAKK</td><td>0.02 NM</td><td>3,475 ft; charted at or above 3,000</td></tr><tr><td></td><td>NORMY</td><td>0.64 NM</td><td>13,425 ft</td></tr><tr><td>FYTTE SEVEN (RNAV) arrival, 27R</td><td>FYTTE</td><td>0.14 NM</td><td>10,950 ft; charted 11,000 ft and 250 kt</td></tr><tr><td></td><td>MADII</td><td>0.03 NM</td><td></td></tr><tr><td></td><td>VULCN</td><td>0.04 NM</td><td></td></tr><tr><td></td><td>HIMGO</td><td>0.27 NM</td><td></td></tr></tbody></table></div>
+  <p>The first pass called the arrival the JANESVILLE ONE via KRENA, which matched at 1.16 NM. Once the filed plan was added, the FYTTE SEVEN fixes matched far tighter, and KRENA was not on the route at all. The lesson went into the method: check every named fix nearby before calling a match, and use the filed plan when there is one.</p>
+</section>
+<section>
+  <h2>Kenosha (KENW), 6 flights, 8 and 9 Oct 2026</h2>
+  <div class="table-wrap"><table><thead><tr><th>Flight</th><th>Runway</th><th>Finding</th></tr></thead><tbody><tr><td>LKF81</td><td>07L departure</td><td>No SID. Radar vectors at low altitude</td></tr><tr><td>N597BA</td><td>07L departure</td><td>No SID. Runway heading over Lake Michigan, then on course</td></tr><tr><td>LKF16</td><td>07L arrival</td><td>Visual approach via a left downwind. RNAV 25R not confirmed</td></tr><tr><td>CRE621</td><td>07L departure</td><td>No SID. About 10 minutes to Racine, 3,800 ft max</td></tr><tr><td>N583PS</td><td>25R departure</td><td>ACCRA FIVE (RNAV) confirmed through LVENS, then direct</td></tr><tr><td>N6292H</td><td>25R arrival</td><td>VFR, right traffic. No instrument approach</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>ACCRA FIVE fix</th><th>Closest pass</th><th>Altitude</th><th>Restriction</th><th>Status</th></tr></thead><tbody><tr><td>FANZI</td><td class="num">1.23 NM</td><td>9,762 ft</td><td>none</td><td>confirmed</td></tr><tr><td>WENUL</td><td class="num">0.20 NM</td><td>14,827 ft</td><td>at or above 11,000, met</td><td>confirmed</td></tr><tr><td>KAJJY</td><td class="num">0.15 NM</td><td>FL188</td><td>at or above 13,000, met</td><td>confirmed</td></tr><tr><td>LVENS</td><td class="num">0.01 NM</td><td>FL216</td><td>at or above 16,000, met</td><td>confirmed</td></tr><tr><td>HHHUL</td><td class="num">3.05 NM</td><td>FL251</td><td>none</td><td>not flown</td></tr><tr><td>ACCRA</td><td class="num">7.48 NM</td><td>FL268</td><td>none</td><td>not flown</td></tr></tbody></table></div>
+  <p>Why the rule matters at KENW: two RNAV 25R final approach fixes sit on the extended centerline of 7L, so every 7L departure on runway heading passes within half a mile of them. Proximity alone would have called a procedure that was never flown.</p>
+</section>
+<section>
+  <h2>KENW procedure library</h2>
+  <p>To audit those flights I built every KENW procedure in Google Earth Pro from the FAA plates: five approaches, two RNAV departures, and takeoff minimums with 21 charted obstacles. Each approach has fixes at charted altitudes, a color-coded 3D path, final approach drop lines every 0.5 NM, and a threshold pin with the minimums.</p>
+  <ul>
+    <li>Every fix was checked against the charted course and distance: all legs within 1 deg and 0.1 NM.</li>
+    <li>OpenNav had stale positions for five fixes, one about 2 NM off. They were not used.</li>
+    <li>The 25R threshold was moved 1,110 ft east to match the charted 6,600 ft runway after its extension, which public runway data had not caught up with.</li>
+  </ul>
+</section>
+<section>
+  <h2>Files</h2>
+  <p class="note">The tour KMZ files for these flights live in my Google Earth project and are available on request.</p>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="tools"><span>Python</span><span>KML gx:Track</span><span>FAA charts</span><span>Procedure analysis</span><span>Google Earth Pro</span><span>Claude</span></div>
+</section>
+
+<footer class="site-foot">
+  <p>Not for navigation or operational use. These are independent analyses of public ADS-B and published data, not official findings. Where an official investigation exists, its report governs.</p>
+  <p>Built with Claude as a development partner. Main portfolio: <a href="https://woyakn77-create.github.io/Portfolio/">woyakn77-create.github.io/Portfolio</a>. Code: <a href="https://github.com/woyakn77-CREATE">github.com/woyakn77-CREATE</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+
+</body></html>

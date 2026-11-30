@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FDX910 at Miami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Two FDX910 landings at Miami a day apart: threshold height, touchdown and rollout from ADS-B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<div class="wrap">
+<header class="site-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ADS-B portfolio</a><span>/</span><span>FDX910 at Miami</span></nav>
+  <h1>FDX910 at Miami: Two Landings</h1>
+  <div class="strip"><span>KMIA</span><span>FDX910</span><span>Runways 8L and 26R</span><span>25 and 26 Nov 2026</span></div>
+  <p class="oneline">The same flight on two nights at Miami: a normal landing on 8L, then a long landing on 26R that stopped about 1,050 ft past the runway end.</p>
+</header>
+
+<section>
+  <h2>The question</h2>
+  <p>Two landings by the same flight number at Miami, a day apart. How high did FDX910 cross each threshold, where did it touch down, and how fast was it going at the end of the runway on the night it stopped past the runway end?</p>
+</section>
+<section>
+  <h2>Two landings side by side</h2>
+  <div class="table-wrap"><table><thead><tr><th>Item</th><th>25 Nov, runway 8L</th><th>26 Nov, runway 26R</th></tr></thead><tbody><tr><td>Aircraft</td><td>Not given in this export</td><td>MD-11F N605FE</td></tr><tr><td>Height over threshold</td><td>about 51 ft (35 to 65 ft)</td><td>about 70 ft (50 to 90 ft)</td></tr><tr><td>Groundspeed at threshold</td><td>162 kt</td><td>164 kt</td></tr><tr><td>Final path angle, last 1.5 NM</td><td>2.73 deg</td><td>3.25 deg</td></tr><tr><td>Touchdown</td><td>1,100 to 1,205 ft (13 to 14%)</td><td>inferred 2,700 to 4,750 ft (31 to 55%)</td></tr><tr><td>End of the landing</td><td>Slowed to 27 kt by 6,614 ft, turned off at about 6,900 ft</td><td>About 70 kt at the runway end, stopped about 1,050 ft past it</td></tr><tr><td>Weather</td><td>Wind about 045 at 4 kt</td><td>185 at 6 to 7 kt, gusts 18, light rain</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Method</h2>
+  <ol>
+    <li>Confirm the runway from position: the final and the rollout sit on the 8L/26R centerline, not the parallel 8R.</li>
+    <li>Correct FR24 pressure altitude to true height with the METAR altimeter and the threshold elevation (8.8 to 8.9 ft).</li>
+    <li>Measure every point along and across the centerline from the threshold.</li>
+    <li>Estimate threshold height from a fit of the last airborne points, then test it against other fits.</li>
+    <li>Bracket touchdown: earliest where height reaches runway level within the error band, latest where the deceleration turns into braking-level (3 to 4.6 kt per second). The FR24 on-ground flag can lag touchdown but never lead it.</li>
+    <li>Interpolate speed at the runway end two ways (linear in time, constant deceleration) and report both.</li>
+  </ol>
+</section>
+<section>
+  <h2>Try it</h2>
+  <div class="demo" data-demo="../demos/fdx910-26r/index.html" data-title="FDX910 Runway 26R Landing">
+  <div class="demo-start">
+    <p>Plan view, height profile and groundspeed for the 26 Nov landing, with a scrubber and buttons for the key moments.</p>
+    <div class="actions"><button class="btn" type="button">Load the demo here</button><a class="btn ghost" href="../demos/fdx910-26r/index.html">Open full screen</a></div>
+  </div>
+</div>
+</section>
+<section>
+  <h2>Downloads</h2>
+  <div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="../downloads/FDX910_KMIA_26R_20261126.kmz" download>FDX910_KMIA_26R_20261126.kmz</a></td><td>26 Nov: last 10 NM, landing roll, stop point, runway markers every 1,000 ft, extended centerline</td></tr><tr><td><a href="../downloads/FDX910_KMIA_8L_20261125.kmz" download>FDX910_KMIA_8L_20261125.kmz</a></td><td>25 Nov: last 10 NM, landing, taxi-in, touchdown analysis markers</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>The 26R touchdown is an inference from height and deceleration, not a measured point. The on-ground flag did not appear until 8,381 ft (97.5%).</li>
+    <li>ADS-B altitude comes in 25 ft steps, and pressure altitude near the ground carries ground-effect error, so heights below about 50 ft are good to plus or minus 30 ft.</li>
+    <li>FR24 kept one point every 2 to 10 seconds here, so positions are good to about 50 ft.</li>
+    <li>No runway condition report was found for the 26R landing.</li>
+  </ul>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="tools"><span>Python</span><span>Altimetry correction</span><span>KML/KMZ</span><span>JavaScript</span><span>Uncertainty analysis</span><span>Claude</span></div>
+</section>
+
+<footer class="site-foot">
+  <p>Not for navigation or operational use. These are independent analyses of public ADS-B and published data, not official findings. Where an official investigation exists, its report governs.</p>
+  <p>Built with Claude as a development partner. Main portfolio: <a href="https://woyakn77-create.github.io/Portfolio/">woyakn77-create.github.io/Portfolio</a>. Code: <a href="https://github.com/woyakn77-CREATE">github.com/woyakn77-CREATE</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+
+</body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NAT Tracks 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="North Atlantic organized tracks drawn in 3D from the published track messages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<div class="wrap">
+<header class="site-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ADS-B portfolio</a><span>/</span><span>NAT Tracks 3D</span></nav>
+  <h1>NAT Tracks 3D</h1>
+  <div class="strip"><span>NAT OTS</span><span>TMI 330</span><span>Gander and Shanwick</span><span>26 Nov 2026</span></div>
+  <p class="oneline">One day of North Atlantic organized tracks, built from the published messages, in Google Earth Pro and a 3D web globe.</p>
+</header>
+
+<section>
+  <h2>The question</h2>
+  <p>How are the North Atlantic organized tracks built each day, and what do their vertical, lateral and directional separation actually look like in three dimensions?</p>
+</section>
+<section>
+  <h2>Data</h2>
+  <div class="table-wrap"><table><thead><tr><th>Set</th><th>Source</th><th>Validity at 30W</th></tr></thead><tbody><tr><td>Eastbound, tracks T to Z (7)</td><td>Gander track message, TMI 330, issued 25 Nov 1359Z</td><td>26 Nov 0100Z to 0800Z</td></tr><tr><td>Westbound, tracks A to E (5)</td><td>Shanwick track message, TMI 330, issued 25 Nov 2046Z</td><td>26 Nov 1130Z to 1900Z</td></tr></tbody></table></div>
+  <p class="note">Fix positions from the Irish eAIP ENR 4.4 and OpenNav, each recorded with its source. TMI 330 is the Julian day the tracks apply (26 Nov). The two sets are never in use at the same time.</p>
+</section>
+<section>
+  <h2>Method</h2>
+  <ol>
+    <li>Parse each track message word for word into tracks, waypoints and flight levels.</li>
+    <li>Resolve every named fix to a coordinate, and refuse to draw any fix without a sourced position.</li>
+    <li>Draw great-circle segments between points, densified every 40 NM.</li>
+    <li>Draw one line per published flight level, 1,000 ft apart, with a ribbon for the full stack.</li>
+    <li>Add 60 NM spacing measurements at 30W, direction arrows and waypoint poles.</li>
+    <li>Build two outputs from the same data: a Google Earth Pro KMZ with 1x, 5x, 10x and 20x vertical scale folders, and a CesiumJS web page with a live 1x to 50x slider.</li>
+  </ol>
+</section>
+<section>
+  <h2>What it shows</h2>
+  <div class="facts"><div class="fact"><b>12</b><span>tracks drawn, 7 eastbound and 5 westbound</span></div><div class="fact"><b>1,000 ft</b><span>vertical separation between levels (RVSM)</span></div><div class="fact"><b>60 NM</b><span>lateral spacing between every pair at 30W</span></div><div class="fact"><b>FL340 to 400</b><span>levels on most tracks; Z has only FL360, 380, 400</span></div></div>
+  <p>Eastbound tracks ride the jet stream; westbound tracks avoid it. Track Z starting in New York airspace with only three levels is my inference about why, not a published reason.</p>
+</section>
+<section>
+  <h2>Try it</h2>
+  <div class="demo" data-demo="../demos/nat-tracks-3d/index.html" data-title="NAT Tracks 3D">
+  <div class="demo-start">
+    <p>A 3D globe with both track sets. Drag the altitude scale slider to stretch the flight-level stacks, or use Side view at 30W. Best on a computer; loads the CesiumJS library from jsDelivr.</p>
+    <div class="actions"><button class="btn" type="button">Load the demo here</button><a class="btn ghost" href="../demos/nat-tracks-3d/index.html">Open full screen</a></div>
+  </div>
+</div>
+</section>
+<section>
+  <h2>Downloads</h2>
+  <div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th><th>Open with</th></tr></thead><tbody><tr><td><a href="../downloads/NAT_tracks_TMI330_3D.kmz" download>NAT_tracks_TMI330_3D.kmz</a></td><td>Both track sets in 3D at every published level, four vertical scales</td><td>Google Earth Pro, or Google Earth on the web</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>The ELSIR position (start of track T) could not be verified, so track T is drawn from 50N 50W, the coordinate Transport Canada pairs with it.</li>
+    <li>Reduced lateral spacing (PBCS) and longitudinal spacing figures come from summaries, not primary documents, and are marked that way in the KMZ.</li>
+    <li>Tracks change twice a day. This is one day's set, kept as a worked example; the generator rebuilds it from any new message.</li>
+  </ul>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="tools"><span>Python</span><span>KML/KMZ</span><span>CesiumJS</span><span>Great-circle geometry</span><span>Google Earth Pro</span><span>Claude</span></div>
+</section>
+
+<footer class="site-foot">
+  <p>Not for navigation or operational use. These are independent analyses of public ADS-B and published data, not official findings. Where an official investigation exists, its report governs.</p>
+  <p>Built with Claude as a development partner. Main portfolio: <a href="https://woyakn77-create.github.io/Portfolio/">woyakn77-create.github.io/Portfolio</a>. Code: <a href="https://github.com/woyakn77-CREATE">github.com/woyakn77-CREATE</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+
+</body></html>

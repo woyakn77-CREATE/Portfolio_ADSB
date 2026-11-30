@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KMIA Runway 30 Excursion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ADS-B energy analysis of the 21 Air 7598 runway 30 excursion at Miami, checked against the NTSB preliminary report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<div class="wrap">
+<header class="site-head">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">ADS-B portfolio</a><span>/</span><span>KMIA runway 30 excursion</span></nav>
+  <h1>KMIA Runway 30 Excursion</h1>
+  <div class="strip"><span>KMIA</span><span>21 Air 7598</span><span>N1997A, B763</span><span>6 Sep 2026</span></div>
+  <p class="oneline">An energy-on-final comparison of the accident landing against a normal landing by the same airplane, checked point by point against the NTSB preliminary report.</p>
+</header>
+
+<section>
+  <h2>The question</h2>
+  <p>On 6 Sep 2026, 21 Air flight 7598 (N1997A, a Boeing 767-300) ran off the end of runway 30 at Miami. How much energy was the airplane carrying on final compared with a normal landing by the same airplane on the same runway, and does the public ADS-B data agree with the NTSB preliminary report?</p>
+</section>
+<section>
+  <h2>Data</h2>
+  <div class="table-wrap"><table><thead><tr><th>Source</th><th>Used for</th></tr></thead><tbody><tr><td>Flightradar24 ADS-B export, accident flight (TJSJ to KMIA)</td><td>Track, altitude and groundspeed on approach and rollout</td></tr><tr><td>Same tail, 28 Jul 2026, KMIA runway 30, normal landing</td><td>Reference flight for the energy comparison</td></tr><tr><td>NTSB Preliminary Report DCA26MA352</td><td>Event times, tire marks, impact points, rest position</td></tr><tr><td>FAA ADIP and NASR (ILS record for runway 30)</td><td>Surveyed threshold, localizer, glide slope and DME positions</td></tr><tr><td>KMIA METARs, aviationweather.gov</td><td>Wind correction at the threshold</td></tr><tr><td>My own Google Earth Pro measurements</td><td>Pavement edge and localizer distances</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Method</h2>
+  <ol>
+    <li>Re-derive the true runway bearing from the two surveyed thresholds: 299.6047 deg, not the published 299. The 0.6 deg gap grows to about 1,070 ft of cross-track drift by 16.7 NM.</li>
+    <li>Project every ADS-B point into along-track and cross-track distance from the threshold.</li>
+    <li>Compute the energy height for each point: the height the airplane is at, plus the extra height its speed is worth if it traded all of that speed for climb (V squared over 2g). Engineers call this specific energy, Es.</li>
+    <li>Grade each flight against the same target window: a floor just above an estimated stall speed (Vref 140 kt divided by 1.3 is about 107 kt) and a ceiling at Vref + 10 kt, both following a 3 deg path to the threshold. Vref is the speed the crew aims to fly over the threshold.</li>
+    <li>Correct the threshold values for the METAR wind on each day.</li>
+    <li>Build a 28-event timeline that lines up cockpit voice and flight data recorder events from the NTSB report with the ADS-B track, and check them against each other.</li>
+    <li>Build Google Earth Pro layers: flight track, event markers, overrun sequence, ILS approach reference with stabilized-approach gates, and energy walls.</li>
+  </ol>
+</section>
+<section>
+  <h2>What it shows</h2>
+  <div class="facts"><div class="fact"><b>1,502 ft</b><span>accident energy height at the threshold (about 1,415 ft wind-corrected)</span></div><div class="fact"><b>1,037 ft</b><span>top of the target window at the threshold</span></div><div class="fact"><b>909 ft</b><span>normal landing at the threshold, right at Vref</span></div><div class="fact"><b>176 kt</b><span>accident groundspeed at the threshold (about 170 kt with a 6 kt tailwind)</span></div></div>
+  <div class="panel">
+    <h3>Energy on final, both flights</h3>
+    <p class="note">Energy height is the airplane's height plus the extra height its speed is worth. A flight inside the shaded window is at a normal speed for its spot on the approach. Above the window means too fast, too high, or both, and more runway needed to stop.</p>
+    <div class="legend"><span><i style="background:var(--warn)"></i>Accident, 6 Sep</span><span><i style="background:var(--muted)"></i>Normal landing, 28 Jul</span><span><i style="background:var(--accent-soft);height:10px"></i>Target window (near stall speed to Vref + 10 kt)</span><span><i style="background:var(--accent);opacity:.7"></i>Energy at Vref</span></div>
+    <div class="chart-wrap"><div id="es-chart"></div></div>
+    <div class="chart-ctl"><label for="es-show-ref"><input type="checkbox" id="es-show-ref" checked> Show the normal landing</label></div>
+    <p class="readout" id="es-readout" aria-live="polite">Move across the chart or tap it to read values.</p>
+    <h3>Why the lines are not smooth</h3>
+    <ul>
+      <li>ADS-B reports altitude in 25 ft steps and speed in whole knots, with a point every few seconds. At 180 kt, one knot is worth about 16 ft of energy height, so small steps in the line are rounding, not the airplane.</li>
+      <li>The speed is groundspeed, so a change in wind shows up as a change in energy.</li>
+      <li>Between about 4.3 and 3 NM the accident line climbs. That one is real in the data: the airplane held about 1,550 to 1,600 ft while groundspeed rose from 180 to 195 kt, so it gained energy instead of shedding it. Part of that may be wind.</li>
+      <li>Right of the threshold both airplanes are on the ground, so the line is speed only and falls as they brake. The target window ends at the threshold because it only applies in the air.</li>
+      <li>The accident airplane was still doing 104 kt near the runway end, about 8,400 ft past the threshold. The last two good ADS-B points, at 98 and 84 kt, are in the overrun. The dashed line joins the last one to where the NTSB says the airplane came to rest, about 10,300 ft past the threshold, where its speed and energy are zero. ADS-B positions after 84 kt are not reliable, so the dashed part is not measured.</li>
+    </ul>
+  </div>
+  <p>The normal landing sits 73% of the way up the window at the threshold, which is where Vref falls because energy grows with the square of speed. The accident flight sits at about 197% of the window raw, and about 179% after the wind correction. The correction narrows the finding; it does not reverse it.</p>
+</section>
+<section>
+  <h2>Cross-checks against the NTSB preliminary report</h2>
+  <div class="table-wrap"><table><thead><tr><th>Check</th><th>NTSB</th><th>My ADS-B analysis</th></tr></thead><tbody><tr><td>Position at 13:50:00 EDT</td><td>9.8 NM</td><td>9.84 NM</td></tr><tr><td>Position at 13:52:25 EDT</td><td>1.5 NM</td><td>1.48 NM</td></tr><tr><td>Speed at the departure end</td><td>113 kt</td><td>112 kt</td></tr><tr><td>Localizer impact point</td><td>8,917 ft (my Google Earth measurement)</td><td>8,914 ft (ADS-B position at 100 kt)</td></tr><tr><td>Speed and height at the threshold</td><td>about 105 ft AGL, 177 kt</td><td>176 kt groundspeed, crossing interpolated to 17:52:54.5Z</td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Downloads</h2>
+  <div class="table-wrap"><table><thead><tr><th>File</th><th>What it is</th><th>Size</th></tr></thead><tbody><tr><td><a href="../downloads/N1997A_20260906_flight_track.kml" download>N1997A_20260906_flight_track.kml</a></td><td>Accident flight, TJSJ to KMIA, with altitude wall and drop lines</td><td>314 KB</td></tr><tr><td><a href="../downloads/N1997A_20260906_event_markers.kmz" download>N1997A_20260906_event_markers.kmz</a></td><td>28 timeline events placed on the approach and rollout</td><td>461 KB</td></tr><tr><td><a href="../downloads/N1997A_20260906_overrun_sequence.kmz" download>N1997A_20260906_overrun_sequence.kmz</a></td><td>Tire marks, runway end, localizer, impacts and rest position</td><td>228 KB</td></tr><tr><td><a href="../downloads/REF_KMIA-ILS30-fixes-glideslope_v14.kmz" download>REF_KMIA-ILS30-fixes-glideslope_v14.kmz</a></td><td>ILS 30 reference: fixes, glidepath, distance tapes, stabilized-approach gates, antennas</td><td>3.0 MB</td></tr><tr><td><a href="../downloads/CSB7598_Es_walls.kml" download>CSB7598_Es_walls.kml</a></td><td>Energy walls for both flights against the shared target window</td><td>334 KB</td></tr></tbody></table></div>
+  <p class="note">Load the flight track, event markers, overrun sequence and ILS reference together in Google Earth Pro. Every pin name ends in NTSB, MEASURED or APPROX so the source of each position is visible.</p>
+</section>
+<section>
+  <h2>Limits</h2>
+  <ul>
+    <li>Overrun pins marked APPROX are scaled from NTSB Figure 1 and are good to about 100 ft. Their labels have not yet been checked by eye in Google Earth Pro.</li>
+    <li>The energy walls follow the extended centerline, because the energy data carries distance but not position.</li>
+    <li>On the chart, the two overrun points come from the raw ADS-B export, placed along the runway 30 centerline. The last stretch to the rest position is a straight dashed line, not a measured slowdown.</li>
+    <li>Stall speed is estimated from Vref with the 1.3 factor used for this aircraft generation. Using the newer 1.23 factor gives a 616 ft floor instead of 557 ft, with the same conclusion.</li>
+    <li>Wind is corrected at the threshold only. No winds aloft were available.</li>
+    <li>An attempt to extend the approach distance tape to 20 NM failed three times in Google Earth Pro and was reverted. The post-mortem is kept with the code instead of a fourth blind fix.</li>
+    <li>The NTSB investigation is open. This is an independent look at public data, not a finding of cause.</li>
+  </ul>
+  <p class="note">The toolkit behind this page is in a private repository; I can share it on request.</p>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="tools"><span>Python</span><span>Geodesy</span><span>KML/KMZ</span><span>Excel timeline</span><span>Energy analysis</span><span>Google Earth Pro</span><span>Claude</span></div>
+</section>
+
+<footer class="site-foot">
+  <p>Not for navigation or operational use. These are independent analyses of public ADS-B and published data, not official findings. Where an official investigation exists, its report governs.</p>
+  <p>Built with Claude as a development partner. Main portfolio: <a href="https://woyakn77-create.github.io/Portfolio/">woyakn77-create.github.io/Portfolio</a>. Code: <a href="https://github.com/woyakn77-CREATE">github.com/woyakn77-CREATE</a>.</p>
+</footer>
+</div>
+<script src="../assets/site.js"></script>
+<script>window.ES_DATA={"accident":[[58170,5307,3605,3958,4086,222,3125,-170.5],[54820,5132,3430,3782,3910,222,2950,-161.5],[51816,5002,3272,3625,3753,223,2800,-153.5],[48634,4807,3105,3458,3586,222,2625,-144.5],[46217,4682,2979,3331,3459,222,2500,-138.5],[42831,4606,2801,3154,3282,227,2325,-130.5],[40473,4481,2678,3030,3158,227,2200,-123.5],[37066,4261,2499,2852,2980,226,2000,-114.5],[33942,4077,2335,2688,2816,223,1875,-106.5],[31006,3640,2182,2534,2662,208,1725,-98.5],[28163,3283,2033,2385,2513,195,1600,-89.5],[26097,2984,1924,2277,2405,180,1550,-83.5],[23671,3000,1797,2150,2278,181,1550,-75.5],[21090,3181,1662,2014,2143,189,1600,-67.5],[18398,3208,1521,1873,2001,195,1525,-58.5],[17738,3158,1486,1839,1967,195,1475,-56.5],[17042,3116,1450,1802,1930,194,1450,-54.5],[16373,3074,1415,1767,1895,193,1425,-52.5],[13592,2949,1269,1621,1750,193,1300,-44.5],[11008,2707,1134,1486,1614,186,1175,-36.5],[8359,2424,995,1347,1475,184,925,-27.5],[5896,2149,866,1218,1346,184,650,-19.5],[4626,2008,799,1152,1280,183,525,-15.5],[3982,1916,765,1118,1246,182,450,-13.5],[3250,1841,727,1080,1208,182,375,-11.5],[2638,1775,695,1047,1176,181,325,-9.5],[1923,1709,657,1010,1138,180,275,-7.5],[1399,1643,630,982,1111,179,225,-5.5],[762,1578,597,949,1077,178,175,-2.5],[145,1512,564,917,1045,177,125,-0.5],[-475,1471,557,909,1037,176,100,1.5],[-1087,1415,557,909,1037,174,75,3.5],[-1551,1329,557,909,1037,170,50,5.5],[-2618,1260,557,909,1037,167,25,8.5],[-3333,1187,557,909,1037,162,25,10.5],[-4408,1061,557,909,1037,153,25,15.5],[-4957,1008,557,909,1037,149,25,18.5],[-5755,956,557,909,1037,145,25,20.5],[-6203,905,557,909,1037,141,25,22.5],[-6564,808,557,909,1037,133,25,24.5],[-7110,773,557,909,1037,130,25,26.5],[-7449,684,557,909,1037,122,25,28.5],[-8747,504,557,909,1037,104,25,34.5],[-9022,425,null,null,null,98,0,37.5],[-9532,312,null,null,null,84,0,39.5],[-10326,0,null,null,null,0,0,null,"ntsb"]],"reference":[[61680,5218,3789,4142,4270,220,3075,-203.1],[58723,5129,3634,3987,4115,218,3025,-195.1],[55581,5002,3470,3822,3950,214,2975,-187.1],[52770,4821,3322,3675,3803,211,2850,-178.1],[50375,4659,3197,3549,3677,209,2725,-172.1],[47409,4485,3041,3394,3522,205,2625,-164.1],[44426,4274,2885,3237,3366,203,2450,-155.1],[41545,4081,2734,3086,3215,202,2275,-147.1],[38789,3896,2589,2942,3070,200,2125,-138.1],[36611,3701,2475,2828,2956,196,2000,-132.1],[33746,3349,2325,2678,2806,184,1850,-123.1],[31187,3128,2191,2544,2672,178,1725,-114.1],[29141,2996,2084,2436,2564,176,1625,-108.1],[26731,2785,1958,2310,2438,172,1475,-99.1],[24807,2670,1857,2209,2337,171,1375,-93.1],[22483,2545,1735,2087,2216,171,1250,-85.1],[20161,2335,1613,1966,2094,167,1100,-77.1],[17848,2119,1492,1845,1973,159,1000,-68.1],[16196,1989,1405,1758,1886,155,925,-62.1],[14040,1834,1292,1645,1773,151,825,-54.1],[11804,1725,1175,1528,1656,154,675,-45.1],[10188,1639,1091,1443,1571,155,575,-39.1],[8083,1580,980,1333,1461,158,475,-31.1],[5807,1455,861,1213,1342,158,350,-23.1],[3725,1248,752,1104,1232,152,225,-14.1],[2054,1082,664,1017,1145,147,125,-8.1],[1067,968,613,965,1093,142,75,-4.1],[-750,868,557,909,1037,138,25,2.9],[-1887,748,557,909,1037,130,0,8.9],[-2598,627,557,909,1037,119,0,11.9],[-2800,516,557,909,1037,108,0,13.9],[-3190,452,557,909,1037,101,0,15.9],[-3933,343,557,909,1037,88,0,19.9],[-4235,298,557,909,1037,82,0,21.9],[-4425,283,557,909,1037,80,0,22.9],[-4589,256,557,909,1037,76,0,24.9],[-4703,242,557,909,1037,74,0,25.9],[-4805,229,557,909,1037,72,0,26.9],[-4971,193,557,909,1037,66,0,27.9],[-5103,199,557,909,1037,67,0,28.9],[-5395,205,557,909,1037,68,0,30.9],[-5511,205,557,909,1037,68,0,31.9],[-5820,211,557,909,1037,69,0,34.9],[-5927,211,557,909,1037,69,0,35.9],[-6102,211,557,909,1037,69,0,37.9],[-6278,211,557,909,1037,69,0,38.9],[-6405,211,557,909,1037,69,0,39.9],[-6564,211,557,909,1037,69,0,40.9],[-6672,211,557,909,1037,69,0,42.9],[-7402,149,557,909,1037,58,0,48.9],[-7961,54,557,909,1037,35,0,55.9],[-8192,16,557,909,1037,19,0,60.9],[-8269,9,557,909,1037,14,0,63.9],[-8328,10,557,909,1037,15,0,68.9],[-8368,7,557,909,1037,13,0,70.9],[-8377,10,557,909,1037,15,0,74.9]],"marks":{"runway_end_ft":8415,"rest_ft":10326}};</script>
+<script src="../assets/es-chart.js"></script>
+</body></html>
