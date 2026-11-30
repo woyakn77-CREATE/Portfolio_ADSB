@@ -94,11 +94,18 @@
     if (a) { pa.setAttribute('cx', sx(a[0] / NM)); pa.setAttribute('cy', sy(a[1])); } else { pa.setAttribute('cx', -10); }
     if (r) { pr.setAttribute('cx', sx(r[0] / NM)); pr.setAttribute('cy', sy(r[1])); } else { pr.setAttribute('cx', -10); }
     var where = nm >= 0 ? nm.toFixed(2) + ' NM to go' : fmt(-ft) + ' ft past the threshold';
-    var txt = where + '. ';
-    if (a) txt += describe(a, 'Accident');
-    if (r && (!showRef || showRef.checked)) txt += describe(r, 'Normal landing');
-    if (!a && !r) txt += 'No ADS-B point near here.';
-    out.textContent = txt;
+    // One block per line of text, with a blank line between the location, the accident and the normal landing.
+    var parts = [where + '.'];
+    if (a) parts.push(describe(a, 'Accident').trim());
+    if (r && (!showRef || showRef.checked)) parts.push(describe(r, 'Normal landing').trim());
+    if (!a && !r) parts.push('No ADS-B point near here.');
+    out.textContent = '';
+    parts.forEach(function (s, i) {
+      var d = document.createElement('div');
+      d.textContent = s;
+      if (i) d.style.marginTop = '1em';
+      out.appendChild(d);
+    });
   }
   var hit = document.getElementById('es-hit');
   hit.addEventListener('pointermove', function (e) { at(e.clientX); });
